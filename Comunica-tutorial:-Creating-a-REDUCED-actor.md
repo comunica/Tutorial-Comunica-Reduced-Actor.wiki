@@ -24,6 +24,12 @@ This means that every step of the tutorial can be checked out,
 so that you can start this tutorial from any step,
 and any step can be skipped.
 
+1. [Initialize the project](#1-initialize-the-project)
+2. [Initialize a REDUCED actor](#2-initialize-a-reduced-actor)
+3. [Configure the actor](#3-configure-the-actor)
+4. [Configuring logging for debugging](#4-configuring-logging-for-debugging)
+5. [Implementing REDUCED](#5-implementing-reduced)
+
 ### 1. Initialize the project
 
 To start the project, clone the following repository and check out the first step.
