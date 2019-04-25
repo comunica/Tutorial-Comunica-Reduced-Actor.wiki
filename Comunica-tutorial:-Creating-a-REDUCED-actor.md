@@ -315,12 +315,12 @@ After this, we can instantiate the logger by adding the following:
 Note that the `clp:Logger/Pretty#level` parameter sets the logging level,
 which can be either one of the following:
 
-* `debug`
-* `error`
 * `fatal`
+* `error`
+* `warn`
+* `debug`
 * `info`
 * `trace`
-* `warn`
 
 Next, in order to actually use our custom SPARQL init actor,
 we will have to change the following line in our `config/config.json` file:
