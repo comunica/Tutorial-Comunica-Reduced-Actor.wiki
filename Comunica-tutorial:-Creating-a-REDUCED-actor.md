@@ -300,6 +300,7 @@ After this, we can instantiate the logger by adding the following:
 ...
   "actors": [
     {
+      "@id": "urn:comunica:sparqlinit",
       ...
       "cais:logger": {
         "@id": "my-config:sparql-init.json#myLogger",
