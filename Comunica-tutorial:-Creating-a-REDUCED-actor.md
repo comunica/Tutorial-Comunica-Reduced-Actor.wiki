@@ -290,7 +290,7 @@ which logs to the console.
 
 Loggers are configured in Comunica's init actor.
 So we have to override the Comunica init actor with a different logger.
-For this, we will copy the contents of Comunica's [`sparql-init.json`](https://github.com/comunica/comunica/blob/master/packages/actor-init-sparql/config/sets/sparql-init.json)
+For this, we will copy the contents of Comunica's [`sparql-init.json`](https://github.com/comunica/comunica/blob/021daadff3319e1104545082a7d25addafaea1ba/packages/actor-init-sparql/config/sets/sparql-init.json)
 locally to `config/sparql-init.json`.
 
 Next, we will import the logger by adding `"https://linkedsoftwaredependencies.org/bundles/npm/@comunica/logger-pretty/^1.0.0/components/context.jsonld"` to the contexts.
