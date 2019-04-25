@@ -523,7 +523,8 @@ in `components/Actor/QueryOperation/MyReduced.jsonld`, by adding the following:
           "unique": true,
           "range": "xsd:integer"
         }
-      ]
+      ],
+      ...
     }
   ]
 }
