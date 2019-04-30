@@ -539,7 +539,7 @@ in `components/Actor/QueryOperation/MyReduced.jsonld`, by adding the following:
 This will add a `cacheSize` (unique) integer parameter with default value 100.
 
 In order to insert the parameter's value to the constructor of our actor,
-we have to map using using the `constructorArguments`:
+we have to map using the `constructorArguments`:
 
 ```json
 {
