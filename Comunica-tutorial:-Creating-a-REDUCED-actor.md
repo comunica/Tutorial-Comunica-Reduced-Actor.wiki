@@ -201,8 +201,7 @@ we are going to add a couple of JSON-LD context shortcuts in `components/context
 ...
       "my-components": "https://raw.githubusercontent.com/comunica/Tutorial-Comunica-Reduced-Actor/master/components/",
 
-      "ActorQueryOperationMyReduced": "my-components:ActorQueryOperationMyReduced.jsonld",
-      "cacheSize": "my-components:ActorQueryOperationMyReduced.jsonld#cacheSize"
+      "ActorQueryOperationMyReduced": "my-components:ActorQueryOperationMyReduced.jsonld"
 ...
 ```
 
@@ -560,6 +559,15 @@ we have to map using the `constructorArguments`:
     }
   ]
 }
+```
+
+Next, to simplify the usage of our new parameter,
+we add the following shortcut to our parameter's IRI in our JSON-LD context `components/context.jsonld`:
+
+```json
+...
+      "cacheSize": "my-components:ActorQueryOperationMyReduced.jsonld#cacheSize"
+...
 ```
 
 Now, the constructor in `lib/ActorQueryOperationMyReduced.js` will receive
