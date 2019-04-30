@@ -36,6 +36,7 @@ To start the project, clone the following repository and check out the first ste
 
 ```bash
 $ git clone https://github.com/comunica/Tutorial-Comunica-Reduced-Actor
+$ cd Tutorial-Comunica-Reduced-Actor
 $ git checkout tutorial-step/1
 ```
 
