@@ -294,7 +294,7 @@ So we have to override the Comunica init actor with a different logger.
 For this, we will copy the contents of Comunica's [`sparql-init.json`](https://github.com/comunica/comunica/blob/021daadff3319e1104545082a7d25addafaea1ba/packages/actor-init-sparql/config/sets/sparql-init.json)
 locally to `config/sparql-init.json`.
 
-Next, we will import the logger by adding `"https://linkedsoftwaredependencies.org/bundles/npm/@comunica/logger-pretty/^1.0.0/components/context.jsonld"` to the contexts.
+Next, we will import the logger by adding `"https://linkedsoftwaredependencies.org/bundles/npm/@comunica/logger-pretty/^1.0.0/components/context.jsonld"` to the contexts in `config/sparql-init.json`.
 After this, we can instantiate the logger by adding the following:
 ```json
 {
@@ -319,8 +319,8 @@ which can be either one of the following:
 * `fatal`
 * `error`
 * `warn`
-* `debug`
 * `info`
+* `debug`
 * `trace`
 
 Next, in order to actually use our custom SPARQL init actor,
