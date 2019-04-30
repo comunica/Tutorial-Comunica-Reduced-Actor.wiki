@@ -425,7 +425,9 @@ S: http://dbpedia.org/resource/Citroën_Traction_Avant; P: http://dbpedia.org/on
 The query we are current using already produces unique results,
 which means that our `REDUCED` implementation will not have any effect.
 Let's solve this by making the query a bit more interesting,
-and letting it produce duplicate results:
+and letting it produce duplicate results.
+
+Follow your SPARQL query with the following:
 
 `run.js`:
 ```sparql
