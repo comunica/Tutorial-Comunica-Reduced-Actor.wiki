@@ -227,7 +227,7 @@ and have a link to its components file.
 
 In this step, we are going to adjust our configuration so that our REDUCED actor can be used.
 
-To do this, we first have to import our context into `config/config.json`,
+To do this, we first have to import our context into `config/sparql-queryoperators.json`,
 so that our actor can be imported.
 Do this by adding the following context entry:
 ```json
