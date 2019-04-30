@@ -398,7 +398,7 @@ const output = await this.mediatorQueryOperation.mediate({ operation: pattern.in
 
 For now, let's make our actor not crash anymore,
 and simply pipe the evaluated sub-operator directly to the output.
-We can do this by returning the following bindings stream, metadata and variables directly.
+We can do this by returning the following bindings stream, metadata and variables directly, at the end of the `runOperation` method.
 
 ```javascript
 return { type: 'bindings', bindingsStream: output.bindingsStream, metadata: output.metadata, variables: output.variables };
@@ -462,7 +462,8 @@ This means that we can implement some safe-guards to ensure
 that our engine does not run out of memory for large query results.
 
 We can do this by for example removing a cache entry at random,
-every time a new entry is added:
+every time a new entry is added.
+So we have to add the following code in the _cache miss_ block, right before our return statement:
 
 ```javascript
 // Clear a random cache entry if the cache becomes too big
