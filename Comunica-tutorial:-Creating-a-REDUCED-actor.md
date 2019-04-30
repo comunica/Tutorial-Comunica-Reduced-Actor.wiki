@@ -162,6 +162,8 @@ Important parts:
 * `requireName` must be the name of your package, as defined in the `package.json` file.
 * `import` contains links to all components, like the one we define hereafter.
 
+_(Documentation on modules: https://componentsjs.readthedocs.io/en/latest/configuration/modules/)_
+
 `components/Actor/QueryOperation/MyReduced.jsonld`:
 ```json
 {
@@ -194,6 +196,8 @@ Important parts:
 which will ensure that the proper mediators will be instantiated.
 * `constructorArguments` offers a way to map JSON-LD arguments to the JavaScript constructor of a class. In most cases you can just make it extend from `cbqo:Actor/QueryOperationTypedMediated/constructorArgumentsObject`. We will adjust this later when we will add a parameter that must be passed to the constructor.
 
+_(Documentation on components: https://componentsjs.readthedocs.io/en/latest/configuration/components/general/)_
+
 Next, in order to make it easier to use our actor in the next step,
 we are going to add a couple of JSON-LD context shortcuts in `components/context.jsonld`:
 
@@ -219,6 +223,8 @@ For this, add the following lines to this file:
 This will make it so that the dependency injection framework will be able to
 identify the module by its URL,
 and have a link to its components file.
+
+_(Documentation on package.json contents: https://componentsjs.readthedocs.io/en/latest/getting_started/basics/exposing_components/)_
 
 ### 3. Configure the actor
 
@@ -258,6 +264,8 @@ Next, we can add our REDUCED actor to this file as follows:
 
 The `cbqo:mediatorQueryOperation` parameter is used in most query operators,
 and is needed for allowing this actor to execute nested query operations.
+
+_(Documentation on semantic configurations: https://componentsjs.readthedocs.io/en/latest/configuration/configurations/semantic/)_
 
 Finally, let's change our query in `run.js` by adding the `REDUCED` keyword after our `SELECT`.
 
