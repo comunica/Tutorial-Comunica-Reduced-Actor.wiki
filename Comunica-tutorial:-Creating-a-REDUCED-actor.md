@@ -118,7 +118,7 @@ This class requires you to override two methods: `testOperation` and `runOperati
 We will come back to these later.
 
 After that, we have to make sure that this actor is exposed to users of our package.
-For this, create an `index.js` file with the following contents:
+For this, create an `index.js` file in the root of your package with the following contents:
 
 ```javascript
 module.exports = {
