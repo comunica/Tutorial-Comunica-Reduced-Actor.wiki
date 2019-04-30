@@ -420,7 +420,37 @@ S: http://dbpedia.org/resource/Citroën_Traction_Avant; P: http://dbpedia.org/on
 S: http://dbpedia.org/resource/Citroën_Traction_Avant; P: http://dbpedia.org/ontology/assembly; O: http://dbpedia.org/resource/France
 ```
 
-#### 5.2. Implementing the cache
+#### 5.3. Adding duplicates in our query result
+
+The query we are current using already produces unique results,
+which means that our `REDUCED` implementation will not have any effect.
+Let's solve this by making the query a bit more interesting,
+and letting it produce duplicate results:
+
+`run.js`:
+```sparql
+SELECT REDUCED * {
+    {
+        SELECT * {
+            SELECT * {
+                ?s ?p <http://dbpedia.org/resource/Belgium>.
+                ?s ?p ?o.
+            } LIMIT 10
+        } ORDER BY ?s
+    } UNION {
+        SELECT * {
+            SELECT * {
+                ?s ?p <http://dbpedia.org/resource/Belgium>.
+                ?s ?p ?o.
+            } LIMIT 10
+        } ORDER BY ?o
+    }
+}
+```
+
+As you will see, duplicate query results will be returned now when running `node run.js`.
+
+#### 5.3. Implementing the cache
 
 In this step, let's filter our `bindingsStream` using a cache object.
 One simple way of doing this is as follows:
@@ -453,7 +483,7 @@ Be sure to `return` our new `bindingsStream` instead of `output.bindingsStream`:
 return { type: 'bindings', bindingsStream, metadata: output.metadata, variables: output.variables };
 ```
 
-#### 5.3. Limiting the cache size
+#### 5.4. Limiting the cache size
 
 One of the properties of the REDUCED operator,
 is that it does not make any guarantees of uniqueness.
@@ -475,35 +505,7 @@ if (currentCacheSize > 100) {
 }
 ```
 
-Note: As you may have noticed,
-no matter what cache size you use,
-your query results will not change.
-That is because the query already produces unique results.
-Let's solve this by making the query a bit more interesting,
-and letting it produce duplicate results:
-
-`run.js`:
-```sparql
-SELECT REDUCED * {
-    {
-        SELECT * {
-            SELECT * {
-                ?s ?p <http://dbpedia.org/resource/Belgium>.
-                ?s ?p ?o.
-            } LIMIT 10
-        } ORDER BY ?s
-    } UNION {
-        SELECT * {
-            SELECT * {
-                ?s ?p <http://dbpedia.org/resource/Belgium>.
-                ?s ?p ?o.
-            } LIMIT 10
-        } ORDER BY ?o
-    }
-}
-```
-
-#### 5.4. Parameterizing the cache size
+#### 5.5. Parameterizing the cache size
 
 In the last step, we hardcoded our cache size to 100 entries.
 In this step, we are going to make this cache size more dynamic,
