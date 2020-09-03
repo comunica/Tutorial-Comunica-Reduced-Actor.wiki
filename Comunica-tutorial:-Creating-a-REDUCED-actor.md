@@ -1,3 +1,5 @@
+## DEPRECATED: This guide has been replaced with several [getting started with modification guides](https://comunica.dev/docs/modify/getting_started/)
+
 This is a tutorial on [Comunica](https://github.com/comunica/comunica)
 in which a new actor is created that (naively) implements the
 [SPARQL REDUCED](https://www.w3.org/TR/sparql11-query/#sparqlReduced) operator.
